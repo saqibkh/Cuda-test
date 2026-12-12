@@ -66,5 +66,5 @@ jobs:
             --output-on-failure -V 2>&1 | tee ctest.log
           grep -q 'virtual GPU platform initialized' ctest.log
           grep -q '100% tests passed' ctest.log
-          ! grep -E 'VirtualGPU error|No CUDA device|\[  SKIPPED|\*\*\*Skipped|Not Run|\[  FAILED' ctest.log
+          if grep -E 'VirtualGPU error|No CUDA device|\[  SKIPPED|\*\*\*Skipped|Not Run|\[  FAILED' ctest.log; then echo "::error::found 'VirtualGPU error|No CUDA device|[  SKIPPED|***Skip' in the output"; exit 1; fi
           echo "$(grep -cE 'Test +#[0-9]+: .*Passed' ctest.log) tests passed"
